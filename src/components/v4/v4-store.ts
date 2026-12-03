@@ -54,6 +54,8 @@ export class V4LinkStore {
 	connect(): void {
 		runInAction(() => {
 			this.status = "connecting";
+			// The previous link is dropped, so an answer to its request never arrives here.
+			this.busyOp = undefined;
 		});
 		this.log("request", "login", this.wallet === "extension" ? "extension" : "desktop, localhost:7090");
 		const link = new PhantasmaLink(this.dappId, false);
@@ -99,6 +101,7 @@ export class V4LinkStore {
 			this.nexus = undefined;
 			this.status = "idle";
 			this.link = undefined;
+			this.busyOp = undefined;
 		});
 		this.log("info", "disconnect", "local state cleared");
 	}
@@ -116,6 +119,7 @@ export class V4LinkStore {
 			this.status = "idle";
 			this.address = undefined;
 			this.link = undefined;
+			this.busyOp = undefined;
 		});
 		this.log("info", "connect cancelled");
 	}
